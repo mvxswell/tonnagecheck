@@ -70,8 +70,10 @@ export const SIZE_GUIDES: Guide[] = [
       const instHigh = Math.max(...sizes.map((t) => fairRange('central-heat-pump', t, 'high').high));
       return `Ducted heat pump: ${usd(eq.min)}–${usd(eq.max)} listed vs ${usd(instLow)}–${usd(instHigh)} installed, 1.5 to 5 tons (DOE-lab benchmark). AC + furnace and mini-splits are in the tables.`;
     },
-    // updated 2026-11-17: title/meta limited to ducted heat pump ranges; dropped repeated leads
-    updated: '2026-11-17',
+    // updated 2026-11-30: 3-ton intent split — this page keeps replace/installed / line-item intent;
+    // 3-vs-4 size choice lives on /guides/3-ton-vs-4-ton-heat-pump-cost/.
+    // 2026-11-17: title/meta limited to ducted heat pump ranges; dropped repeated leads
+    updated: '2026-11-30',
     related: { tons: [1.5, 2, 2.5, 3, 3.5, 4, 5], systems: { type: 'central-heat-pump' } },
     audit: { systemType: 'central-heat-pump', tons: 3 },
     body: () => {
@@ -109,6 +111,7 @@ ${matchups}`;
       }).join('\n');
       return `
 <p>Every figure is computed from our catalog (${asOf}) or the DOE REMDB installed-cost benchmark. The listed and installed ranges in the title are ducted heat pumps only.</p>
+<p class="note">This page is for pricing a replacement by size and reading the line items on a quote. If you are deciding between 3 tons and 4 tons, or whether the extra ton is an upsell, use the <a href="/guides/3-ton-vs-4-ton-heat-pump-cost/">3-ton vs 4-ton cost guide</a>.</p>
 
 <h2>Listed equipment and installed benchmarks, every size</h2>
 <p>Each row is one nominal size (12,000 BTU/h per ton). Listed columns are public online retail prices for the equipment only; the installed columns are national-lab regressions, not a quote. ${remdbNote}</p>
@@ -117,21 +120,21 @@ ${rows.map((r) => `<tr><td><a href="#${String(r.t).replace('.', '-')}-ton"><b>${
 </tbody></table></div>
 
 <h2>Line by line at 3 tons, the most common size</h2>
-<p>Use this as a template for reading any size of quote. At the standard-efficiency midpoint, the median listed 3-ton ducted heat pump is ${usd(hpMed3)} and the installed benchmark midpoint is ${usd(r3.f.mid)}, so equipment is about ${hpMed3 != null ? pct(hpMed3 / r3.f.mid) : '—'} of a fairly priced install. The gap is labor, materials, permit, overhead and margin.</p>
+<p>Use this as a template for reading any size of quote. ${src('remdb', 'REMDB')} publishes a turnkey installed-cost total for a like-for-like replacement, not a separate official labor or permit line in the data we use. The rows below are the pieces we can source: listed equipment and a line set from public retail prices, plus the REMDB adders we do have (a smart thermostat, and a 200A panel only if that work is actually needed). At the standard-efficiency midpoint, the median listed 3-ton ducted heat pump is ${usd(hpMed3)} and the installed benchmark midpoint is ${usd(r3.f.mid)}, so equipment is about ${hpMed3 != null ? pct(hpMed3 / r3.f.mid) : '—'} of a fairly priced install.</p>
 <div class="tablewrap"><table><thead><tr><th>Line</th><th class="r">Typical value</th><th>Source</th></tr></thead><tbody>
 <tr><td>Ducted heat pump equipment (median listed, 3 ton)</td><td class="r num">${usd(hpMed3)}</td><td>Listings below</td></tr>
 ${lineSet ? `<tr><td>New line set, material (${lineSet.label})</td><td class="r num">${usd(lineSet.price)}</td><td><a href="${lineSet.url}" rel="nofollow noopener" target="_blank">Listing</a></td></tr>` : ''}
 <tr><td>Smart thermostat, installed</td><td class="r num">${fmtRange(stat)}</td><td>${src('remdb', 'REMDB')} <span class="badge b-est">est.</span></td></tr>
 <tr><td>200A electrical panel upgrade (only if needed)</td><td class="r num">${fmtRange(panel)}</td><td>${src('remdb', 'REMDB')} <span class="badge b-est">est.</span></td></tr>
-<tr><td>Labor, materials, permit, overhead and margin at the benchmark midpoint</td><td class="r num">${hpMed3 != null ? usd(r3.f.mid - hpMed3) : '—'}</td><td>Benchmark minus equipment</td></tr>
+<tr><td>Remainder of the 3-ton standard-efficiency midpoint after subtracting median listed equipment</td><td class="r num">${hpMed3 != null ? usd(r3.f.mid - hpMed3) : '—'}</td><td>Not a REMDB-published labor or permit line; it is the leftover of the ${src('remdb', 'REMDB')} midpoint after subtracting the median listed equipment, and it includes labor, materials, permit, overhead and margin</td></tr>
 <tr><td><b>Installed benchmark, standard efficiency, 3 ton</b></td><td class="r num"><b>${usd(r3.f.mid)}</b></td><td>${src('remdb', 'REMDB')} <span class="badge b-est">est.</span></td></tr>
 </tbody></table></div>
-<p>Panel and thermostat lines should only appear if the work is actually needed. A 200A panel is not part of a routine like-for-like replacement. The jump from one size to the next, in dollars, is on the <a href="/tonnage/">tonnage index</a>.</p>
+<p>Panel and thermostat lines should only appear if the work is actually needed. A 200A panel is not part of a routine like-for-like replacement. The jump from one size to the next, in dollars, is on the <a href="/tonnage/">tonnage index</a>. If the choice is a heat pump versus replacing both an air conditioner and a gas furnace, see <a href="/guides/heat-pump-vs-ac-and-furnace-replacement-cost/">heat pump vs AC and furnace replacement cost</a>.</p>
 
 ${sections}
 
 <h2>Is this the right size for your house?</h2>
-<p>A common contractor rule of thumb is 400–600 square feet per ton. Treat that as a sanity check only. The real answer is an ACCA Manual J load calculation, which accounts for insulation, windows, air leakage and your local design temperatures. See <a href="/guides/manual-j-load-calculation-vs-rule-of-thumb-sizing/">Manual J vs rule of thumb</a>. If two contractors quote different tonnages for the same house, ask both to show their Manual J.</p>
+<p>Tonnage should come from a load calculation, not a square-foot rule of thumb. The comparison of 3 tons and 4 tons — including signs the extra ton is an upsell — is on the <a href="/guides/3-ton-vs-4-ton-heat-pump-cost/">3-ton vs 4-ton guide</a>. If two contractors quote different sizes for the same house, ask both to show their Manual J.</p>
 
 <h2>Red flags in a size-specific quote</h2>
 <ul>

@@ -85,8 +85,10 @@ export const CORE_GUIDES: Guide[] = [
     get title() { return `${usd(equipmentStats('central-heat-pump', 3).min)} Equip vs ${fmtRange(fairRange('central-heat-pump', 3))} Installed: 3T vs 4T Cost`; },
     h1: '3-ton vs 4-ton heat pump: what the extra ton costs',
     get description() { return `Side-by-side 3-ton (${usd(equipmentStats('central-heat-pump', 3).min)}+ equip, ${fmtRange(fairRange('central-heat-pump', 3))} installed) and 4-ton (${fmtRange(fairRange('central-heat-pump', 4))} installed) heat pump costs.`; },
-    // updated 2026-11-20: restored type-level means and median steps (n>=3, whole dollars, one type per row)
-    updated: '2026-11-17',
+    // updated 2026-11-30: 3-ton intent split — this page keeps size-choice / upsell intent;
+    // replacement-by-size pricing lives on /guides/3-ton-heat-pump-ac-replacement-cost/.
+    // 2026-11-20: restored type-level means and median steps (n>=3, whole dollars, one type per row)
+    updated: '2026-11-30',
     body: () => {
       const e3 = equipmentStats('central-heat-pump', 3);
       const e4 = equipmentStats('central-heat-pump', 4);
@@ -117,6 +119,7 @@ export const CORE_GUIDES: Guide[] = [
       }).filter(Boolean) as { b: string; x3: (typeof SYSTEMS)[number]; x4: (typeof SYSTEMS)[number] }[];
       return `
 <p>The jump from 3 tons (36,000 BTU/h) to 4 tons (48,000 BTU/h) is one of the most common upsells in residential HVAC, and one of the easiest to get wrong in either direction. Here is what the extra ton actually costs, using real listed prices and the Department of Energy's installed-cost benchmarks, and how to know which one your house needs.</p>
+<p class="note">This page is about choosing a size: whether 3 tons or 4 tons is right for the house, and what that step costs. For listed equipment and installed benchmarks at every size, and for how to read a replacement quote line by line, see the <a href="/guides/3-ton-heat-pump-ac-replacement-cost/">replacement cost by size guide</a>.</p>
 
 <h2>Equipment: what the boxes list for</h2>
 <p>Across the ducted heat pump systems in our data (outdoor unit plus matched air handler, captured ${captureDateLabel([...e3.systems, ...e4.systems])}):</p>
@@ -147,7 +150,8 @@ ${g3 && g4 ? `<p>If only the outdoor condenser is being replaced, Goodman GLZS4 
 <p>These are estimates, not quotes: national averages for a like-for-like replacement without new ductwork or a panel upgrade. Labor barely changes between 3 and 4 tons, since it is the same crew and roughly the same day, so most of the difference is equipment and materials. If a contractor's 4-ton price is far more than these gaps above their 3-ton price, ask why.</p>
 
 <h2>Which size does your house actually need?</h2>
-<p>The honest answer is a load calculation, not a rule of thumb. ACCA Manual J accounts for square footage, insulation, window area and orientation, air leakage, duct location and your local design temperatures. Two 2,000 sq ft houses in the same city can legitimately need different sizes.</p>
+<p>The honest answer is a load calculation, not a rule of thumb. ACCA Manual J accounts for square footage, insulation, window area and orientation, air leakage, duct location and your local design temperatures; Manual S then selects equipment that matches those calculated loads. Two 2,000 sq ft houses in the same city can legitimately need different sizes.</p>
+<p>The ${a(SOURCES.bascColdClimate.url, 'DOE Building America Solution Center guide on cold-climate heat pump sizing and selection')} (content by PNNL) says that in climate zones 4 and above, a cold-climate heat pump should be used if the heat pump is to meet a significant portion of the heating load, and that sizing is more sensitive in zones 5–8.</p>
 <p>Why it matters for a heat pump in particular:</p>
 <ul>
 <li><b>Oversizing</b> costs more up front, short-cycles (frequent on/off), removes less humidity in summer and can be noisier. Variable-speed inverter units tolerate some oversizing better because they throttle down, but they still cost more to buy.</li>
