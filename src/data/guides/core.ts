@@ -151,7 +151,7 @@ ${g3 && g4 ? `<p>If only the outdoor condenser is being replaced, Goodman GLZS4 
 
 <h2>Which size does your house actually need?</h2>
 <p>The honest answer is a load calculation, not a rule of thumb. ACCA Manual J accounts for square footage, insulation, window area and orientation, air leakage, duct location and your local design temperatures; Manual S then selects equipment that matches those calculated loads. Two 2,000 sq ft houses in the same city can legitimately need different sizes.</p>
-<p>The ${a(SOURCES.bascColdClimate.url, 'DOE Building America Solution Center guide on cold-climate heat pump sizing and selection')} (content by PNNL) says that in climate zones 4 and above, a cold-climate heat pump should be used if the heat pump is to meet a significant portion of the heating load, and that sizing is more sensitive in zones 5–8.</p>
+<p>The ${a(SOURCES.bascColdClimate.url, 'DOE Building America Solution Center guide on cold-climate heat pump sizing and selection')} (content by PNNL) says that in climate zones 4 and above, a cold-climate heat pump should be used if the heat pump is to meet a significant portion of the heating load, and that the heating-versus-cooling capacity mismatch is more exaggerated in zones 5–8.</p>
 <p>Why it matters for a heat pump in particular:</p>
 <ul>
 <li><b>Oversizing</b> costs more up front, short-cycles (frequent on/off), removes less humidity in summer and can be noisier. Variable-speed inverter units tolerate some oversizing better because they throttle down, but they still cost more to buy.</li>
