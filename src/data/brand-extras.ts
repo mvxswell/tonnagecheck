@@ -73,6 +73,23 @@ ${row('Trane Premier (WeatherGuard top)', '5TWV0', '22.4', 'TruComfort variable 
 <p class="small muted">Sources: ${hb()}: "Trane Consumer Product Names 2026" and tables SH-2-A, SH-4-A, SH-6-A (Trane heat pumps) and RTSH-2-A, RTSC-2-A (RunTru). Registered terms apply when the product is registered within 60 days of installation; otherwise Trane's base limited warranty applies. ${a('runtruWarranty', 'RunTru warranty page')}: the registered warranty covers parts "but not the labor to replace them." Listed prices are the lowest to highest public online price per family for complete systems (count in brackets)${condOnly.length ? `; the ${usd(lowestPrice(condOnly[0]))} RunTru listing is an outdoor unit only and is left out` : ''}. "Dealer quote" means we found no public price.</p>
 <p>How to use this on a quote: if you are paying for a Trane Priority or Premier line, the quote should show what you are paying for: a higher SEER2 on the AHRI certificate, a multi-speed or variable-speed compressor, and the longer compressor warranty. If the quote just says "Trane" and the outdoor model starts with A, it is a RunTru unit; if it names a 5TW model, ask for the AHRI certificate for that exact outdoor and indoor pairing. Our ${'<a href="/guides/heat-pump-rebates-and-ahri-certificate-check/">AHRI certificate guide</a>'} shows how to check the pairing in a few minutes, and ${es.length} of the ${b.systems.length} Trane listings here link their ENERGY STAR record with the AHRI reference number.</p>
 
+<h2>Listed RunTru complete systems by size</h2>
+<p>These are the public online prices in this catalog, split by type so a ducted heat pump is never averaged with an AC + furnace. Each cell is one listing or a low–high range when we have more than one complete system at that size. The count is in parentheses. No cell has n≥3, so this table does not show a mean or median. Condenser-only listings are left out.</p>
+<div class="tablewrap"><table>
+<thead><tr><th class="r">Size (tons)</th><th class="r">Ducted heat pump, listed</th><th class="r">AC + furnace, listed</th></tr></thead>
+<tbody>
+${[...new Set([...hp, ...acf].map((s) => s.tons))].sort((x, y) => x - y).map((t) => {
+    const hps = hp.filter((s) => s.tons === t);
+    const acs = acf.filter((s) => s.tons === t);
+    const cell = (xs: System[]) => xs.length ? `${span(xs)} <span class="small muted">(n=${xs.length})</span>` : '<span class="muted">—</span>';
+    return `<tr><td class="r num">${t}</td><td class="r num">${cell(hps)}</td><td class="r num">${cell(acs)}</td></tr>`;
+  }).join('\n')}
+</tbody></table></div>
+<p class="small muted">Prices are the same public listings as the line table above, captured ${captureDateLabel(b.systems)}. A dash means this catalog has no complete system of that type at that size.</p>
+
+<h2>How to read a Trane or RunTru nameplate</h2>
+<p>Per the ${hb('2026 handbook')}, the first letter of the outdoor model is the line: "A = RunTru by Trane" and "T = Trane" on the 5T models. If a quote only says Trane and the outdoor model starts with A, you are being sold a RunTru unit. Date codes and the rest of the model string are explained on the <a href="/decoder/trane-american-standard/">Trane / American Standard model and serial decoder</a>, which uses official Trane nomenclature, not a rule of thumb.</p>
+
 <h2>What a new 3-ton Trane system costs, line by line</h2>
 <p>In our data, complete 3-ton Trane-built ducted heat pump ${sys3.length === 1 ? 'system lists' : 'systems list'} ${span(sys3)}${sys3.length === 1 ? ` (the <a href="/systems/${sys3[0].slug}/">${sys3[0].components[0]}</a>)` : ` (${sys3.length} systems)`}, against the 3-ton ducted installed benchmark on this page. The <a href="/guides/3-ton-heat-pump-ac-replacement-cost/">3-ton replacement cost guide</a> breaks a quote into line items and compares Trane with every other brand at that size.</p>`;
 
