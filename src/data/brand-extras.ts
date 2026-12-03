@@ -45,8 +45,8 @@ function trane(b: Brand, fair3: Range): BrandExtra {
 ${allRunTru ? `<p class="small">All ${b.systems.length} of those listings are <b>RunTru by Trane</b> models (A5HP, A5HL and A5AC families), Trane's lower-priced line. We found no public prices for the Trane-branded Choice, Priority and Premier lines (5TW and 5TT model families), which are quoted by dealers, so compare a Trane-branded quote with the installed benchmark and the line it names, below.</p>` : ''}
 </div>`;
 
-  const row = (line: string, models: string, seer: string, comp: string, warranty: string, price: string) =>
-    `<tr><td>${line}</td><td class="num">${models}</td><td class="r num">${seer}</td><td>${comp}</td><td>${warranty}</td><td class="r num">${price}</td></tr>`;
+  const row = (line: string, models: string, seer: string, hspf: string, comp: string, warranty: string, price: string) =>
+    `<tr><td>${line}</td><td class="num">${models}</td><td class="r num">${seer}</td><td class="r num">${hspf}</td><td>${comp}</td><td>${warranty}</td><td class="r num">${price}</td></tr>`;
   const rtW = '5-yr base; 10-yr functional parts if registered';
   const tW10 = '10-yr compressor, outdoor coil &amp; parts if registered';
   const tW12 = '12-yr compressor, 10-yr coil &amp; parts if registered';
@@ -54,21 +54,21 @@ ${allRunTru ? `<p class="small">All ${b.systems.length} of those listings are <b
 
   const sectionsHtml = `
 <h2>Trane system cost by line: which one is on your quote?</h2>
-<p>The model number on the quote tells you which line you are being sold, and that matters more than the brand name. Trane's ${hb('2026 product handbook')} (effective Jan. 1, 2026) groups its heat pumps into Choice, Priority and Premier tiers and lists RunTru by Trane as a separate family; the first letter of the outdoor model is the giveaway ("A = RunTru by Trane", "T = Trane" in the 5T… models). SEER2 figures are the handbook's "up to" ceilings for each family; your exact pairing's rating is on its AHRI certificate.</p>
+<p>The model number on the quote tells you which line you are being sold, and that matters more than the brand name. Trane's ${hb('2026 product handbook')} (effective Jan. 1, 2026) groups its heat pumps into Choice, Priority and Premier tiers and lists RunTru by Trane as a separate family; the first letter of the outdoor model is the giveaway ("A = RunTru by Trane", "T = Trane" in the 5T… models). SEER2 and HSPF2 figures are the handbook's "up to" ceilings for each family; your exact pairing's rating is on its AHRI certificate.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>Line</th><th>Outdoor model family</th><th class="r">SEER2 up to</th><th>Compressor</th><th>Registered limited warranty</th><th class="r">Listed equipment (${captureDateLabel(b.systems)})</th></tr></thead>
+<thead><tr><th>Line</th><th>Outdoor model family</th><th class="r">SEER2 up to</th><th class="r">HSPF2 up to</th><th>Compressor</th><th>Registered limited warranty</th><th class="r">Listed equipment (${captureDateLabel(b.systems)})</th></tr></thead>
 <tbody>
-${row('RunTru by Trane', 'A5HP4', '14.3', 'Single-stage scroll', rtW, `${span(hp4)} <span class="small muted">(${hp4.length})</span>`)}
-${row('RunTru by Trane', 'A5HP5', '16.0', 'Single-stage scroll', rtW, `${span(hp5)} <span class="small muted">(${hp5.length})</span>`)}
-${row('RunTru by Trane', 'A5HL5 (side discharge)', '16.0', 'Inverter, tonnage DIP switch', rtW, `${span(hl5)} <span class="small muted">(${hl5.length})</span>`)}
-${row('RunTru by Trane AC + furnace', 'A5AC3 / A5AC4 / A5AC5', '13.4 / 14.3 / 16.0', 'Single-stage scroll', rtW, `${span(ac)} <span class="small muted">(${ac.length})</span>`)}
-${row('Trane Choice', '5TWR4', '14.3', 'Single-stage', tW10, dealer)}
-${row('Trane Choice', '5TWR5 / 5TWR6', '17.0', 'Single-stage', tW10, dealer)}
-${row('Trane Choice (WeatherGuard top)', '5TWX5 / 5TWX6', '17.0', 'Single-stage', tW12, dealer)}
-${row('Trane Priority', '5TWR7', '17.1', 'Multi-speed (70/100% capacity)', tW10, dealer)}
-${row('Trane Priority (WeatherGuard top)', '5TWX7', '18.0', 'Multi-speed (70/100% capacity)', tW12, dealer)}
-${row('Trane Premier', '5TWV8', '18.1', 'TruComfort variable speed', tW12, dealer)}
-${row('Trane Premier (WeatherGuard top)', '5TWV0', '22.4', 'TruComfort variable speed', tW12, dealer)}
+${row('RunTru by Trane', 'A5HP4', '14.3', '7.8', 'Single-stage scroll', rtW, `${span(hp4)} <span class="small muted">(${hp4.length})</span>`)}
+${row('RunTru by Trane', 'A5HP5', '16.0', '8.5', 'Single-stage scroll', rtW, `${span(hp5)} <span class="small muted">(${hp5.length})</span>`)}
+${row('RunTru by Trane', 'A5HL5 (side discharge)', '16.0', '8.1', 'Inverter, tonnage DIP switch', rtW, `${span(hl5)} <span class="small muted">(${hl5.length})</span>`)}
+${row('RunTru by Trane AC + furnace', 'A5AC3 / A5AC4 / A5AC5', '13.4 / 14.3 / 16.0', '—', 'Single-stage scroll', rtW, `${span(ac)} <span class="small muted">(${ac.length})</span>`)}
+${row('Trane Choice', '5TWR4', '14.3', '7.5', 'Single-stage', tW10, dealer)}
+${row('Trane Choice', '5TWR5 / 5TWR6', '17.0', '8.5', 'Single-stage', tW10, dealer)}
+${row('Trane Choice (WeatherGuard top)', '5TWX5 / 5TWX6', '17.0', '8.5', 'Single-stage', tW12, dealer)}
+${row('Trane Priority', '5TWR7', '17.1', '11.0', 'Multi-speed (70/100% capacity)', tW10, dealer)}
+${row('Trane Priority (WeatherGuard top)', '5TWX7', '18.0', '11.0', 'Multi-speed (70/100% capacity)', tW12, dealer)}
+${row('Trane Premier', '5TWV8', '18.1', '8.5', 'TruComfort variable speed', tW12, dealer)}
+${row('Trane Premier (WeatherGuard top)', '5TWV0', '22.4', '10.5', 'TruComfort variable speed', tW12, dealer)}
 </tbody></table></div>
 <p class="small muted">Sources: ${hb()}: "Trane Consumer Product Names 2026" and tables SH-2-A, SH-4-A, SH-6-A (Trane heat pumps) and RTSH-2-A, RTSC-2-A (RunTru). Registered terms apply when the product is registered within 60 days of installation; otherwise Trane's base limited warranty applies. ${a('runtruWarranty', 'RunTru warranty page')}: the registered warranty covers parts "but not the labor to replace them." Listed prices are the lowest to highest public online price per family for complete systems (count in brackets)${condOnly.length ? `; the ${usd(lowestPrice(condOnly[0]))} RunTru listing is an outdoor unit only and is left out` : ''}. "Dealer quote" means we found no public price.</p>
 <p>How to use this on a quote: if you are paying for a Trane Priority or Premier line, the quote should show what you are paying for: a higher SEER2 on the AHRI certificate, a multi-speed or variable-speed compressor, and the longer compressor warranty. If the quote just says "Trane" and the outdoor model starts with A, it is a RunTru unit; if it names a 5TW model, ask for the AHRI certificate for that exact outdoor and indoor pairing. Our ${'<a href="/guides/heat-pump-rebates-and-ahri-certificate-check/">AHRI certificate guide</a>'} shows how to check the pairing in a few minutes, and ${es.length} of the ${b.systems.length} Trane listings here link their ENERGY STAR record with the AHRI reference number.</p>
@@ -78,17 +78,17 @@ ${row('Trane Premier (WeatherGuard top)', '5TWV0', '22.4', 'TruComfort variable 
 <div class="tablewrap"><table>
 <thead><tr><th class="r">Size (tons)</th><th class="r">Ducted heat pump, listed</th><th class="r">AC + furnace, listed</th></tr></thead>
 <tbody>
-${[...new Set([...hp, ...acf].map((s) => s.tons))].sort((x, y) => x - y).map((t) => {
-    const hps = hp.filter((s) => s.tons === t);
-    const acs = acf.filter((s) => s.tons === t);
+${[...new Set(runtru.filter((s) => s.systemType !== 'heat-pump-only').map((s) => s.tons))].sort((x, y) => x - y).map((t) => {
+    const hps = runtru.filter((s) => s.systemType === 'central-heat-pump' && s.tons === t);
+    const acs = runtru.filter((s) => s.systemType === 'ac-furnace' && s.tons === t);
     const cell = (xs: System[]) => xs.length ? `${span(xs)} <span class="small muted">(n=${xs.length})</span>` : '<span class="muted">—</span>';
     return `<tr><td class="r num">${t}</td><td class="r num">${cell(hps)}</td><td class="r num">${cell(acs)}</td></tr>`;
   }).join('\n')}
 </tbody></table></div>
-<p class="small muted">Prices are the same public listings as the line table above, captured ${captureDateLabel(b.systems)}. A dash means this catalog has no complete system of that type at that size.</p>
+<p class="small muted">Prices are the same public complete-system listings as the catalog on this page, captured ${captureDateLabel(b.systems)}. A dash means this catalog has no complete system of that type at that size.</p>
 
 <h2>How to read a Trane or RunTru nameplate</h2>
-<p>Per the ${hb('2026 handbook')}, the first letter of the outdoor model is the line: "A = RunTru by Trane" and "T = Trane" on the 5T models. If a quote only says Trane and the outdoor model starts with A, you are being sold a RunTru unit. Date codes and the rest of the model string are explained on the <a href="/decoder/trane-american-standard/">Trane / American Standard model and serial decoder</a>, which uses official Trane nomenclature, not a rule of thumb.</p>
+<p>Per the ${hb('2026 handbook')}: on a RunTru outdoor model the first character is the line (A = RunTru by Trane). On a Trane 5T outdoor model the second character is the brand (T = Trane); the leading 5 is the refrigerant. If a quote only says Trane and the outdoor model starts with A, you are being sold a RunTru unit. Date codes and the rest of the model string are explained on the <a href="/decoder/trane-american-standard/">Trane / American Standard model and serial decoder</a>, which uses official Trane nomenclature, not a rule of thumb.</p>
 
 <h2>What a new 3-ton Trane system costs, line by line</h2>
 <p>In our data, complete 3-ton Trane-built ducted heat pump ${sys3.length === 1 ? 'system lists' : 'systems list'} ${span(sys3)}${sys3.length === 1 ? ` (the <a href="/systems/${sys3[0].slug}/">${sys3[0].components[0]}</a>)` : ` (${sys3.length} systems)`}, against the 3-ton ducted installed benchmark on this page. The <a href="/guides/3-ton-heat-pump-ac-replacement-cost/">3-ton replacement cost guide</a> breaks a quote into line items and compares Trane with every other brand at that size.</p>`;
