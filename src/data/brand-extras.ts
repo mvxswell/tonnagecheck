@@ -219,7 +219,7 @@ function mitsubishi(b: Brand, fair3: Range): BrandExtra {
   const summaryHtml = `
 <div class="card answer">
 <p><b>What we can price:</b> all ${b.systems.length} Mitsubishi listings in this catalog are inverter mini-split systems listed ${usd(b.priceMin)}–${usd(b.priceMax)} (${captureDateLabel(b.systems)}): ${ducted.length} ducted (an SUZ or PUZ outdoor unit with an SVZ or PVA air handler on your ducts) and ${multi.length} ductless multi-zone (an MXZ outdoor unit with wall units). ${hyper.length} of them are Hyper-Heating (H2i) models — the catalog marks that with a <b>Z</b> in the nomenclature (${a('mitsuCatalog', 'M- and P-Series catalog, ME_RS_2762')}). ${countEs(b.systems)} have an ENERGY STAR record; ${countCold(b.systems)} are flagged cold-climate.</p>
-<p>Mitsubishi's ducted systems are mini-split-class equipment, so the by-size table below compares all ${b.systems.length} listings with the mini-split installed range. Cold-climate cost for the Hyper-Heat line is in the <a href="/guides/mitsubishi-hyper-heat-cost/">Hyper-Heat guide</a>.</p>
+<p>Mitsubishi's ducted systems are mini-split-class equipment, so the by-size table below compares all ${b.systems.length} listings with the mini-split installed range. Its rows are labeled "mini-splits" and include both the ${ducted.length} ducted systems and the ${multi.length} ductless multi-zone systems. Cold-climate cost for the Hyper-Heat line is in the <a href="/guides/mitsubishi-hyper-heat-cost/">Hyper-Heat guide</a>.</p>
 </div>`;
   const oduRows = b.systems
     .filter((s) => MITSU_ODU[s.components[0]])
