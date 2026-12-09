@@ -227,7 +227,7 @@ function mitsubishi(b: Brand, fair3: Range): BrandExtra {
     .map((s) => {
       const m = MITSU_ODU[s.components[0]];
       const asListed = s.components[0].startsWith('MXZ') ? `${s.tons}-ton, ${s.zones}-zone ductless` : `${s.tons}-ton ducted, ${s.components[1]}`;
-      const units = m.maxIdu ? `${m.maxIdu} (${m.maxBtu!.toLocaleString('en-US')} BTU/h)` : m.maxBtu ? `${m.maxBtu.toLocaleString('en-US')} BTU/h connected` : '1';
+      const units = m.maxIdu ? `${m.maxIdu} (${m.maxBtu!.toLocaleString('en-US')} BTU/h)` : m.maxBtu ? `${m.maxBtu.toLocaleString('en-US')} BTU/h connected` : 'Single-zone';
       return `<tr><td class="num">${s.components[0]}</td><td>${asListed}</td><td class="r num">${m.mca} / ${m.mocp}${m.boxNote ? ` <span class="small muted">${m.boxNote}</span>` : ''}</td><td class="r num">${m.dbCool} / ${m.dbHeat}</td><td class="r num">${m.line}</td><td class="r num">${units}</td></tr>`;
     }).join('\n');
   const sectionsHtml = `
@@ -245,11 +245,11 @@ ${catalogRows([
 <h2>What each listed outdoor unit asks of the house</h2>
 <p>Three limits in Mitsubishi's catalog show up on an install quote, not on the box price: the circuit the electrician has to run (MCA is the minimum circuit ampacity; MOCP is the largest breaker or fuse the unit allows), how loud the outdoor unit is, and how much refrigerant line the installer may run. The table gives them for each outdoor unit we list.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>Outdoor unit</th><th>As listed</th><th class="r">MCA / MOCP (A)</th><th class="r">Sound, cooling / heating dB(A)</th><th class="r">Piping limit (ft)</th><th class="r">Indoor units, up to</th></tr></thead>
+<thead><tr><th>Outdoor unit</th><th>As listed</th><th class="r">MCA / MOCP (A)</th><th class="r">Sound, cooling / heating dB(A)</th><th class="r">Piping limit (ft)</th><th class="r">Multi-zone limit: indoor units / connected capacity</th></tr></thead>
 <tbody>
 ${oduRows}
 </tbody></table></div>
-<p class="small muted">Source: ${a('mitsuCatalog', 'Mitsubishi M- and P-Series catalog ME_RS_2762 (09/2025)')}, outdoor-unit specification tables (printed pp. 15, 18, 19, 112 and 118). Piping limit is the maximum piping length for a single-zone unit and the total piping length for a multi-zone unit; the MXZ-SM60NL figure is without a branch box. Sound is the catalog's outdoor-unit pressure level. Multi-zone D-series units list a minimum of 2 connected indoor units. Confirm the figures on the nameplate and the installation manual for the exact model before the permit.</p>
+<p class="small muted">Source: ${a('mitsuCatalog', 'Mitsubishi M- and P-Series catalog ME_RS_2762 (09/2025)')}, outdoor-unit specification tables (printed pp. 15, 18, 19, 112 and 118). Piping limit is the maximum piping length for a single-zone unit and the total piping length for a multi-zone unit; the MXZ-SM60NL figure is without a branch box. Sound is the catalog's outdoor-unit pressure level. Multi-zone D-series units list a minimum of 2 connected indoor units. For the D-series multi-zone units, the catalog (p. 112) also lists a farthest piping length of 82 ft, which caps the run to the most distant indoor unit. Confirm the figures on the nameplate and the installation manual for the exact model before the permit.</p>
 <h2>The 120-day installation-date rule</h2>
 <p>Mitsubishi's residential limited warranty (${a('mitsuWarranty', 'effective Oct 15, 2026')}) says that if the installation date is not documented, "the date of installation shall be deemed to be the date which is one hundred twenty (120) days after the date of manufacture stamped on the Product." Register the system at ${a('mitsuRegister', 'Mitsubishi product registration')} and keep the install invoice. Current and earlier statements are collected at ${a('mitsuWarranties', 'Mitsubishi warranties')}.</p>`;
   const faq = [
