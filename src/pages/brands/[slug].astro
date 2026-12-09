@@ -40,6 +40,12 @@ const ductedHigh3 = fairRange('central-heat-pump', 3, 'high');
 const seo = brandMeta(b, ductedStd3);
 const article = articleFor(b.name);
 
+// Mitsubishi: say how each row of the cold-climate table was matched to its ENERGY STAR record.
+const mitCold = b.slug === 'mitsubishi' ? cold : [];
+const mitMatchedBoth = mitCold.filter((s) => s.energyStar?.matchedOn === 'outdoor + indoor model').length;
+const mitMatchedOutdoor = mitCold.filter((s) => s.energyStar?.matchedOn === 'outdoor model + listed SEER2').length;
+const mitOutdoorOnly = mitCold.filter((s) => s.energyStar?.matchedOn === 'outdoor model + listed SEER2').map((s) => s.components[0]);
+const mitEsNote = `the table shows the matched ENERGY STAR record for each of these listings: ${mitMatchedBoth} are matched on both outdoor and indoor model${mitMatchedOutdoor ? `, while ${mitOutdoorOnly.join(' and ')} ${mitMatchedOutdoor === 1 ? 'is' : 'are'} matched on the outdoor model and listed SEER2 only` : ''}.`;
 const extra = brandExtra(b, refRow.fair);
 const brandGuides = NEAR_PAGE1_GUIDES.filter((g) => g.brand === b.name);
 const title = seo?.title ?? `${usd(b.priceMin)} Equip vs ${fmtRange(ductedStd3)} Installed: ${b.name} HVAC`;
@@ -98,7 +104,7 @@ const ld = [
   <h2>Specs: SEER2, HSPF2 and cold-climate performance</h2>
   {cold.length > 0 ? (
     <>
-      <p>{cold.length} {b.name} {cold.length === 1 ? 'pairing is' : 'pairings are'} in the ENERGY STAR cold-climate dataset. The 5°F COP and capacity-ratio thresholds are in the <a href={SOURCES.esCriteria.url}>ENERGY STAR criteria</a>; the table is the certified pairing.</p>
+      <p>{cold.length} {b.name} {cold.length === 1 ? 'pairing is' : 'pairings are'} in the ENERGY STAR cold-climate dataset. The 5°F COP and capacity-ratio thresholds are in the <a href={SOURCES.esCriteria.url}>ENERGY STAR criteria</a>; {b.slug === 'mitsubishi' ? `${mitEsNote}` : 'the table is the certified pairing.'}</p>
       <div class="tablewrap"><table>
         <thead><tr><th>System</th><th class="r">SEER2</th><th class="r">HSPF2</th><th class="r">COP at 5°F</th><th class="r">Capacity 5°F / 47°F</th><th class="r">AHRI #</th></tr></thead>
         <tbody>{cold.map((s) => (

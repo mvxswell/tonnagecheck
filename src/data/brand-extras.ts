@@ -190,16 +190,46 @@ ${b.systems.length >= 3 ? `<p>Across those ${b.systems.length} mini-split listin
   return { sizeHeading: 'Daikin mini-split listed prices vs the installed benchmark by size', summaryHtml, sectionsHtml, faq };
 }
 
+// Outdoor-unit specifications for the outdoor models in our Mitsubishi listings, from Mitsubishi Electric's M- and P-Series
+// catalog ME_RS_2762 (09/2025): SVZ hyper-heating table (printed p. 15: SUZ-AA18NLHZ, SUZ-AK24/30/36NLHZ), PVA standard table
+// (p. 18: PUZ-AK42NL), PVA hyper-heating table (p. 19: PUZ-AK30NLHZ), MXZ table (p. 112: MXZ-2D20NL, MXZ-3D30NLHZ, MXZ-5D42NL)
+// and MXZ-SM table (p. 118: MXZ-SM60NL). "line" = maximum piping length (single-zone) or total piping length (multi-zone).
+// The catalog's "recommended fuse/breaker" row is left out: for the MXZ D-series it prints below the MCA.
+interface MitsuOdu { mca: string; mocp: string; dbCool: number; dbHeat: number; line: number; maxIdu?: number; maxBtu?: number; boxNote?: string }
+const MITSU_ODU: Record<string, MitsuOdu> = {
+  'SUZ-AA18NLHZ': { mca: '25', mocp: '42', dbCool: 54, dbHeat: 55, line: 100 },
+  'SUZ-AK24NLHZ': { mca: '24', mocp: '39', dbCool: 52, dbHeat: 53, line: 164 },
+  'SUZ-AK30NLHZ': { mca: '29', mocp: '48', dbCool: 52, dbHeat: 53, line: 245 },
+  'SUZ-AK36NLHZ': { mca: '29', mocp: '48', dbCool: 52, dbHeat: 53, line: 245 },
+  'PUZ-AK30NLHZ': { mca: '29', mocp: '48', dbCool: 52, dbHeat: 53, line: 245 },
+  'PUZ-AK42NL': { mca: '34', mocp: '56', dbCool: 52, dbHeat: 53, line: 165 },
+  'MXZ-2D20NL': { mca: '21.7', mocp: '38', dbCool: 51, dbHeat: 55, line: 164, maxIdu: 2, maxBtu: 24000 },
+  'MXZ-3D30NLHZ': { mca: '38', mocp: '65', dbCool: 56, dbHeat: 58, line: 230, maxIdu: 3, maxBtu: 36000 },
+  'MXZ-5D42NL': { mca: '39.2', mocp: '67', dbCool: 58, dbHeat: 59, line: 262, maxIdu: 5, maxBtu: 51000 },
+  'MXZ-SM60NL': { mca: '45', mocp: '80', dbCool: 58, dbHeat: 59, line: 492, maxBtu: 78000, boxNote: '(55 / 90 if a branch box is powered by the outdoor unit)' },
+};
+
 function mitsubishi(b: Brand, fair3: Range): BrandExtra {
   const suz = fam(b, ['SUZ-AK', 'SUZ-AA']);
   const puz = fam(b, ['PUZ-AK']);
   const mxz = b.systems.filter((s) => s.components[0].startsWith('MXZ-'));
   const hyper = b.systems.filter((s) => /NLHZ|Hyper/i.test(`${s.components[0]} ${s.title}`));
+  const multi = mxz;
+  const ducted = b.systems.filter((s) => /^(SVZ|PVA)/.test(s.components[1] ?? ''));
   const summaryHtml = `
 <div class="card answer">
-<p><b>What we can price:</b> all ${b.systems.length} Mitsubishi listings in this catalog are ductless (SUZ, PUZ and MXZ outdoor units), listed ${usd(b.priceMin)}–${usd(b.priceMax)}, mean ${meanUsd(b.systems)} (${captureDateLabel(b.systems)}). ${hyper.length} of them are Hyper-Heating (H2i) models — the catalog marks that with a <b>Z</b> in the nomenclature (${a('mitsuCatalog', 'M- and P-Series catalog, ME_RS_2762')}). ${countEs(b.systems)} have an ENERGY STAR record; ${countCold(b.systems)} are flagged cold-climate.</p>
-<p>Mitsubishi does not sell a 3-ton ducted split through the retailers we track, so the 3-ton ducted installed benchmark on this page is a comparison point for a ducted quote, not a box price for these mini-splits. Cold-climate cost for the Hyper-Heat line is in the <a href="/guides/mitsubishi-hyper-heat-cost/">Hyper-Heat guide</a>.</p>
+<p><b>What we can price:</b> all ${b.systems.length} Mitsubishi listings in this catalog are inverter mini-split systems listed ${usd(b.priceMin)}–${usd(b.priceMax)} (${captureDateLabel(b.systems)}): ${ducted.length} ducted (an SUZ or PUZ outdoor unit with an SVZ or PVA air handler on your ducts) and ${multi.length} ductless multi-zone (an MXZ outdoor unit with wall units). ${hyper.length} of them are Hyper-Heating (H2i) models — the catalog marks that with a <b>Z</b> in the nomenclature (${a('mitsuCatalog', 'M- and P-Series catalog, ME_RS_2762')}). ${countEs(b.systems)} have an ENERGY STAR record; ${countCold(b.systems)} are flagged cold-climate.</p>
+<p>Mitsubishi's ducted systems are mini-split-class equipment, so the by-size table below compares all ${b.systems.length} listings with the mini-split installed range. Its rows are labeled "mini-splits" and include both the ${ducted.length} ducted systems and the ${multi.length} ductless multi-zone systems. Cold-climate cost for the Hyper-Heat line is in the <a href="/guides/mitsubishi-hyper-heat-cost/">Hyper-Heat guide</a>.</p>
 </div>`;
+  const oduRows = b.systems
+    .filter((s) => MITSU_ODU[s.components[0]])
+    .sort((x, y) => x.tons - y.tons || x.components[0].localeCompare(y.components[0]))
+    .map((s) => {
+      const m = MITSU_ODU[s.components[0]];
+      const asListed = s.components[0].startsWith('MXZ') ? `${s.tons}-ton, ${s.zones}-zone ductless` : `${s.tons}-ton ducted, ${s.components[1]}`;
+      const units = m.maxIdu ? `${m.maxIdu} (${m.maxBtu!.toLocaleString('en-US')} BTU/h)` : m.maxBtu ? `${m.maxBtu.toLocaleString('en-US')} BTU/h connected` : 'Single-zone';
+      return `<tr><td class="num">${s.components[0]}</td><td>${asListed}</td><td class="r num">${m.mca} / ${m.mocp}${m.boxNote ? ` <span class="small muted">${m.boxNote}</span>` : ''}</td><td class="r num">${m.dbCool} / ${m.dbHeat}</td><td class="r num">${m.line}</td><td class="r num">${units}</td></tr>`;
+    }).join('\n');
   const sectionsHtml = `
 <h2>SUZ, PUZ and MXZ: the outdoor units in this catalog</h2>
 <p>Per the ${a('mitsuCatalog', 'September 2025 catalog')}, current R-454B nomenclature uses L for R-454B, H for a base-pan heater, and Z for H2i Hyper-Heating. The table is built from our listings, not from the full catalog.</p>
@@ -212,6 +242,14 @@ ${catalogRows([
     { label: 'MXZ multi-zone', xs: mxz },
   ])}
 </tbody></table></div>
+<h2>What each listed outdoor unit asks of the house</h2>
+<p>Three limits in Mitsubishi's catalog show up on an install quote, not on the box price: the circuit the electrician has to run (MCA is the minimum circuit ampacity; MOCP is the largest breaker or fuse the unit allows), how loud the outdoor unit is, and how much refrigerant line the installer may run. The table gives them for each outdoor unit we list.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Outdoor unit</th><th>As listed</th><th class="r">MCA / MOCP (A)</th><th class="r">Sound, cooling / heating dB(A)</th><th class="r">Piping limit (ft)</th><th class="r">Multi-zone limit: indoor units / connected capacity</th></tr></thead>
+<tbody>
+${oduRows}
+</tbody></table></div>
+<p class="small muted">Source: ${a('mitsuCatalog', 'Mitsubishi M- and P-Series catalog ME_RS_2762 (09/2025)')}, outdoor-unit specification tables (printed pp. 15, 18, 19, 112 and 118). Piping limit is the maximum piping length for a single-zone unit and the total piping length for a multi-zone unit; the MXZ-SM60NL figure is without a branch box. Sound is the catalog's outdoor-unit pressure level. Multi-zone D-series units list a minimum of 2 connected indoor units. For the D-series multi-zone units, the catalog (p. 112) also lists a farthest piping length of 82 ft, which caps the run to the most distant indoor unit. Confirm the figures on the nameplate and the installation manual for the exact model before the permit.</p>
 <h2>The 120-day installation-date rule</h2>
 <p>Mitsubishi's residential limited warranty (${a('mitsuWarranty', 'effective Oct 15, 2026')}) says that if the installation date is not documented, "the date of installation shall be deemed to be the date which is one hundred twenty (120) days after the date of manufacture stamped on the Product." Register the system at ${a('mitsuRegister', 'Mitsubishi product registration')} and keep the install invoice. Current and earlier statements are collected at ${a('mitsuWarranties', 'Mitsubishi warranties')}.</p>`;
   const faq = [
